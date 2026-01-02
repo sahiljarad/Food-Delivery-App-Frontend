@@ -1,0 +1,204 @@
+/* ===================== */
+/* DESKTOP DEFAULT (>992px) */
+/* ===================== */
+.navbar{
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow-x: auto;
+}
+
+.logo{
+    width: 150px;
+    flex-shrink: 0;
+}
+
+.navbar-menu{
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    font-size: 18px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+}
+.navbar-menu a{
+    text-decoration: none;
+    color: black;
+    
+}
+
+.navbar-menu li{
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.active{
+    border-bottom: 2px solid tomato;
+}
+
+.navbar-right{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-shrink: 0;
+}
+
+.navbar-right button{
+    background: transparent;
+    border: 1px solid tomato;
+    padding: 10px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.navbar-search-icon{
+    position: relative;
+}
+
+.navbar-search-icon .dot{
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: tomato;
+    border-radius: 50%;
+    top: -6px;
+    right: -6px;
+}
+
+.hamburger{
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+  .navbar-menu .close-btn{
+        display: none;
+    }
+
+
+/* ===================== */
+/* LAPTOP ≤992px */
+/* ===================== */
+@media (max-width: 992px){
+    .navbar-menu{
+        gap: 15px;
+        font-size: 16px;
+        align-items: center;
+        margin-top: 20px;
+        font-size: 23px;
+    }
+    .navbar-right{
+        gap: 20px;
+    }
+    .navbar-right button{
+        padding: 8px 25px;
+        font-size: 14px;
+    }
+     .hamburger{
+        display: none; /* hide hamburger */
+    }
+     .navbar-menu .close-btn{
+        display: none;
+    }
+
+}
+
+/* ===================== */
+/* TABLET ≤768px */
+/* ===================== */
+@media (max-width: 768px){
+    .navbar{
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 10px 10px;
+        overflow-x: auto;
+    }
+
+    .logo{
+        width: 120px; /* increased logo width */
+    }
+
+    .navbar-menu{
+        flex-wrap: nowrap;
+        gap: 10px;
+        font-size: 18px;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    .navbar-menu li{
+        white-space: nowrap;
+        font-size: 17px;
+    }
+
+    .navbar-right{
+        gap: 10px;
+    }
+
+    .navbar-right button{
+        padding: 5px 15px;
+        font-size: 12px;
+    }
+
+    .hamburger{
+        display: none; /* hide hamburger */
+    }
+
+    /* Hide close button on tablet */
+    .navbar-menu .close-btn{
+        display: none;
+    }
+}
+
+/* ===================== */
+/* MOBILE ≤320px OFFCANVAS + SINGLE ROW */
+/* ===================== */
+@media (max-width: 320px){
+    .navbar{
+        padding: 5px 5px;
+        gap: 5px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    
+
+    .navbar-menu{
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background-color: #fff;
+        flex-direction: column;
+        padding: 60px 20px;
+        gap: 25px;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        font-size: 14px;
+    }
+
+    .navbar-menu.show{
+        right: 0;
+    }
+
+    /* Close button visible only on mobile */
+    .navbar-menu .close-btn{
+        font-size: 24px;
+        cursor: pointer;
+        align-self: flex-end;
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        display: block;
+    }
+
+    .navbar-right button{
+        display: none;
+    }
+
+    .hamburger{
+        display: block;
+    }
+}
